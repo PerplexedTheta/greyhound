@@ -1,0 +1,71 @@
+---
+openapi: 3.0.3
+info:
+  title: "greyhound API"
+  version: 0.0.1
+paths:
+  /hello_world:
+    get:
+      operationId: "get_hello_world"
+      summary: "Check the app uses to see if the API is running"
+      x-mojo-name: "get_hello_world"
+      x-mojo-to: "API::HelloWorld#list"
+      responses:
+        200:
+          content:
+            application/json:
+              schema:
+                type: "object"
+          description: "Hello World response"
+  /ical/calendars:
+    get:
+      operationId: "get_ical_calendars"
+      summary: "Get all iCal calendars as JSON"
+      x-mojo-name: "get_ical_calendars"
+      x-mojo-to: "API::iCal#calendars"
+      responses:
+        200:
+          content:
+            application/json:
+              schema:
+                type: "array"
+          description: "iCal Calendars response"
+  /ical/events:
+    get:
+      operationId: "get_ical_events"
+      parameters:
+        - description: "Start date (yyyymmdd)"
+          name: "start"
+          in: "query"
+          schema:
+            type: "string"
+        - description: "End date (yyyymmdd)"
+          name: "end"
+          in: "query"
+          schema:
+            type: "string"
+      summary: "Get all iCal events as JSON"
+      x-mojo-name: "get_ical_events"
+      x-mojo-to: "API::iCal#events"
+      responses:
+        200:
+          content:
+            application/json:
+              schema:
+                type: "object"
+          description: "iCal Events response"
+  /ical/todos:
+    get:
+      operationId: "get_ical_todos"
+      summary: "Get all iCal todos as JSON"
+      x-mojo-name: "get_ical_todos"
+      x-mojo-to: "API::iCal#todos"
+      responses:
+        200:
+          content:
+            application/json:
+              schema:
+                type: "array"
+          description: "iCal Todos response"
+servers: 
+- url: "/api/v1"

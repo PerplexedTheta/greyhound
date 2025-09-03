@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+[%
+  INCLUDE 'include/doc-head-copyright.inc.tt2'
+  author_year='2025'
+  author_name='Chaos Theory'
+%]
+[%
+  INCLUDE 'include/doc-head-start.inc.tt2'
+  title="Greyhound Planner"
+%]
+[%
+  INCLUDE 'include/doc-head-close.inc.tt2'
+  id="errors"
+  class=""
+%]
+
+<div id="loading">
+    <div class="dialog">Loading . . . </div>
+</div>
+
+<main>
+    <div id="today-col">
+        <div id="date-row">
+            <span class="date"></span>
+            <div class="etc">
+                <span class="month"></span><br />
+                <span class="dow"></span>
+            </div>
+        </div>
+        <div id="weather-row">
+            <div id="weather-cell">
+                &#x2668; <span class="high">22&#xb0;</span><br />
+                &#x2744; <span class="low">11&#xb0;</span>
+            </div>
+            <div id="dayl-cell">
+                <span class="sunr">06:27</span> &uarr;<br />
+                <span class="suns">20:57</span> &darr;
+            </div>
+        </div>
+        <div id="today-row">
+            <h1>Today</h1>
+            <div class="entries">
+                <div class="entry">
+                    <h2 class="summary">No events to display</h2>
+                    <h3 class="time"></h3>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="thisweek-col">
+        <h1>This week</h1>
+        <div class="entries">
+            <div class="entry">
+                <h2 class="summary">No events to display</h2>
+                <h3 class="time"></h3>
+            </div>
+        </div>
+    </div>
+    <div id="nextweek-col">
+        <h1>Next week</h1>
+        <div class="entries">
+            <div class="entry">
+                <h2 class="summary">No events to display</h2>
+                <h3 class="time"></h3>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <span id="quote">quot</span>
+    <span id="clock">&nbsp;</span>
+</footer>
+
+[% INCLUDE 'include/doc-body-scripts.inc.tt2' %]
+<script type="module">
+    import API from '/include/js/ical-api.mjs';
+    import Clock from '/include/js/clock.mjs';
+    import Calendar from '/include/js/calendar.mjs';
+
+    const api = new API({ jquery: jQuery });
+    api.init();
+
+    const clock = new Clock({ jquery: jQuery, showSecs: '[% show_secs %]' });
+    clock.init();
+
+    const calendar = new Calendar({ jquery: jQuery, api: api });
+    calendar.init();
+</script>
+[% INCLUDE 'include/doc-body-close.inc.tt2' %]

@@ -1,0 +1,7 @@
+---
+secrets:
+  - 25f0abaafab22595bb046889c8d723b099517a65
+config:
+  v1:
+    ical:
+      url: ''
